@@ -1,0 +1,11 @@
+node_modules/
+web/dist/
+web/.env.local
+web/e2e/shots/
+*.mnemonic
+.pp-keys/
+web/dist-sandbox/
+web/dist-site/
+web/tsconfig.tsbuildinfo
+__pycache__/
+web/.vercel/

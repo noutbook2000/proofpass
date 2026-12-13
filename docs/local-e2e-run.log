@@ -1,0 +1,46 @@
+admin=g1ve5vcz9qzyzg4psxx5cufm0v6ezlvkxkaxkp4j issuer=g1mzsee8jkzazde9d34grhesyagucys4l2exn9fa holder=g1gvm5a2dw8c974c5f4x5uuppxxzc0e42ak368z5
+
+== deploy gno.land/r/ppass/proofpass (signer: admin)
+  tx kNZ0Ke0Q+9HVw7z6OahANf93zeB+mr/RzDDMOsLOATA=
+
+== deploy gno.land/r/ppass/proofpass_demo (signer: admin)
+  tx lYaz6iMuq6Nrl/+6qtieKRGCWWYxINcjZ0fAlABhy9I=
+  admin on-chain: ("g1ve5vcz9qzyzg4psxx5cufm0v6ezlvkxkaxkp4j" .uverse.address)
+
+== holder creates a profile
+  tx pXqhkVPFMKcs1OiC0TPjqf8lrouu+cAHAJWzExGiyvM=
+  rejected as expected: duplicate profile -> proofpass: profile already exists for caller
+
+== admin registers the issuer
+  tx /G+knrU0JABwY5ICPGXKO82RzUKX7t2r69ZeE2xfWP4=
+  rejected as expected: non-admin registers issuer -> proofpass: caller is not the registry admin
+
+== demo owner sets the trust policy
+  tx 44o5lO07FtXX9tzwS2Yfe4O6Gz4bb2mJff4S7JpWcXE=
+
+== issuer offers hackathon.builder
+  tx uAjr0y4Jh+Lelx6SGJBtSkfIE5cSov8Rrtq+Vk8r1Sw=
+  record: ("{\"id\":1,\"subject\":\"g1gvm5a2dw8c974c5f4x5uuppxxzc0e42ak368z5\",\"issuer\":\"g1mzsee8jkzazde9d34grhesyagucys4l2exn9fa\",\"issuerName\":\"Gnome Tavern Hackathon\",\"issuerActive\":true,\"kind\":\"hackathon.builder\",\"title\":\"Hackathon Builder\",\"description\":\"Built and shipped ProofPass at Gnome Tavern.\",\"evidenceHash\":\"ef048ac4bc4a0de9afbd28e559fedb8b579919696c5a2dc6c9c01a7df8026d2e\",\"offeredAt\":1796148455,\"acceptedAt\":0,\"expiresAt\":0,\"revokedAt\":0,\"closedAt\":0,\"status\":\"Pending\",\"valid\":false,\"reason\":\"pending\"}" string)
+  rejected as expected: issuer accepts on holder's behalf -> proofpass: only the subject can respond to this offer
+  rejected as expected: demo action before acceptance -> proofpass_demo: access denied, no valid credential (pending)
+
+== holder accepts
+  tx MBFy/+Y3jOdlOuEe9S7zLAykqCUANMX5ANxwEOR595M=
+  verify: ("{\"valid\":true,\"reason\":\"valid\",\"id\":1,\"attestation\":{\"id\":1,\"subject\":\"g1gvm5a2dw8c974c5f4x5uuppxxzc0e42ak368z5\",\"issuer\":\"g1mzsee8jkzazde9d34grhesyagucys4l2exn9fa\",\"issuerName\":\"Gnome Tavern Hackathon\",\"issuerActive\":true,\"kind\":\"hackathon.builder\",\"title\":\"Hackathon Builder\",\"description\":\"Built and shipped ProofPass at Gnome Tavern.\",\"evidenceHash\":\"ef048ac4bc4a0de9afbd28e559fedb8b579919696c5a2dc6c9c01a7df8026d2e\",\"offeredAt\":1796148455,\"acceptedAt\":1796148455,\"expiresAt\":0,\"revokedAt\":0,\"closedAt\":0,\"status\":\"Active\",\"valid\":true,\"reason\":\"valid\"}}" string)
+
+== demo realm grants the restricted action
+  tx YQVFP+vqBFOz7VT58w00uUlu3UhhxQ8fCBEqDj0hvdM=
+  demo: ("{\"allowed\":true,\"reason\":\"valid\",\"record\":1}" string)
+
+== issuer revokes
+  tx s7V4moxpNVrVQ+XlLkFBqTv8g8DWpHuvLKk7Nzumdic=
+  verify: ("{\"valid\":false,\"reason\":\"revoked\",\"id\":1,\"attestation\":{\"id\":1,\"subject\":\"g1gvm5a2dw8c974c5f4x5uuppxxzc0e42ak368z5\",\"issuer\":\"g1mzsee8jkzazde9d34grhesyagucys4l2exn9fa\",\"issuerName\":\"Gnome Tavern Hackathon\",\"issuerActive\":true,\"kind\":\"hackathon.builder\",\"title\":\"Hackathon Builder\",\"description\":\"Built and shipped ProofPass at Gnome Tavern.\",\"evidenceHash\":\"ef048ac4bc4a0de9afbd28e559fedb8b579919696c5a2dc6c9c01a7df8026d2e\",\"offeredAt\":1796148455,\"acceptedAt\":1796148455,\"expiresAt\":0,\"revokedAt\":1796148455,\"closedAt\":0,\"status\":\"Revoked\",\"valid\":false,\"reason\":\"revoked\"}}" string)
+  rejected as expected: demo action after revocation -> proofpass_demo: access denied, no valid credential (revoked)
+  demo: ("{\"allowed\":false,\"reason\":\"revoked\",\"record\":1}" string)
+
+== history is preserved
+  holder records: ("{\"items\":[{\"id\":1,\"subject\":\"g1gvm5a2dw8c974c5f4x5uuppxxzc0e42ak368z5\",\"issuer\":\"g1mzsee8jkzazde9d34grhesyagucys4l2exn9fa\",\"issuerName\":\"Gnome Tavern Hackathon\",\"issuerActive\":true,\"kind\":\"hackathon.builder\",\"title\":\"Hackathon Builder\",\"description\":\"Built and shipped ProofPass at Gnome Tavern.\",\"evidenceHash\":\"ef048ac4bc4a0de9afbd28e559fedb8b579919696c5a2dc6c9c01a7df8026d2e\",\"offeredAt\":1796148455,\"acceptedAt\":1796148455,\"expiresAt\":0,\"revokedAt\":1796148455,\"closedAt\":0,\"status\":\"Revoked\",\"valid\":false,\"reason\":\"revoked\"}],\"next\":0}" string)
+  stats: ("{\"admin\":\"g1ve5vcz9qzyzg4psxx5cufm0v6ezlvkxkaxkp4j\",\"profiles\":1,\"issuers\":1,\"attestations\":1,\"accepted\":1,\"revoked\":1,\"now\":1796148456,\"maxPageSize\":50}" string)
+# Ada Builder
+
+E2E OK

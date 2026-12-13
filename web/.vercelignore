@@ -1,0 +1,10 @@
+# Vercel builds from source (vercel.json); upload only what the build needs.
+node_modules
+dist
+dist-sandbox
+dist-site
+e2e
+tsconfig.tsbuildinfo
+.env.local
+*.mnemonic
+.pp-keys
