@@ -2,7 +2,7 @@
 
 A composable on-chain credential protocol for Gno.land. Communities issue non-transferable credentials, holders accept them into a public passport, and other realms gate actions on verified achievements.
 
-> **Status: MVP for the Gnome Tavern hackathon.** It has been tested on a local `gnodev` chain built from the exact code Onyx runs (`v1.8.0-rc.1`, commit `fc79041f4`). **Nothing is deployed to Onyx or mainnet yet.** Gnome Tavern now judges mainnet deployments, so the plan is Onyx first, then the same code from the same key on mainnet; see [docs/deployment-onyx.md](docs/deployment-onyx.md).
+> **Status: MVP for the Gnome Tavern hackathon.** It has been tested on a local `gnodev` chain built from the exact code Onyx runs (`v1.8.0-rc.1`, commit `fc79041f4`). **Onyx:** the registry realm `gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass` was submitted on Dec 13, 2026 and is waiting for a package approver to enable it (transaction and status in [docs/mcp-demo.md](docs/mcp-demo.md)); the demo realm follows once it is live. **Mainnet:** not deployed yet. Gnome Tavern judges mainnet deployments, so the same code goes there from the same key; see [docs/deployment-onyx.md](docs/deployment-onyx.md).
 
 **Try it without a wallet: https://proofpass-ten.vercel.app**. This is the sandbox build: the realm is
 simulated in your browser, so it needs no wallet or tokens and writes nothing on-chain. "Take the
