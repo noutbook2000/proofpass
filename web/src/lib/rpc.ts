@@ -112,10 +112,20 @@ export interface TxLookup {
   tx_result: { ResponseBase: { Error: { value?: string } | null; Log?: string } };
 }
 
-/** Find a committed tx by base64 hash; null while it is not yet indexed. */
+/** Find a committed tx by its hash (hex or base64); null while it is not yet indexed. */
+/** The RPC's `tx` method takes the hash as base64. Adena returns it as hex (gnokey prints base64),
+ *  and a 64-character hex string is also valid base64, so it would decode to the wrong bytes. */
+export function txHashParam(hash: string): string {
+  const hex = hash.trim().replace(/^0x/i, "");
+  if (!/^[0-9a-fA-F]{64}$/.test(hex)) return hash.trim();
+  let bin = "";
+  for (let i = 0; i < 64; i += 2) bin += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16));
+  return btoa(bin);
+}
+
 export async function lookupTx(net: Network, hash: string): Promise<TxLookup | null> {
   try {
-    return await rpc<TxLookup>(net, "tx", { hash });
+    return await rpc<TxLookup>(net, "tx", { hash: net.id === "sandbox" ? hash : txHashParam(hash) });
   } catch (e) {
     if (e instanceof RpcError && e.kind !== "network") return null;
     throw e;

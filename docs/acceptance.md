@@ -18,11 +18,11 @@ Last run on 2026-12-01 with gno, gnokey and gnodev built from gnolang/gno tag **
 | P10 | Suspend issuer: verify false, history kept, restore works | ✅ pass | `TestP10_SuspendIssuer` |
 | P11 | Third-party verifier realm | ✅ pass | `TestP11_ThirdPartyVerifier` (untrusted issuer, pending, suspended, revoked); local chain via `proofpass_demo.SignGuestbook`; browser E2E |
 | P12 | Pagination and empty results | ✅ pass | `TestP12_Listings` (55 records, cap 50, full walk, empty pages) |
-| P13 | Real Onyx transactions | ⏳ **in progress** | `proofpass` submitted to Onyx on Dec 13, 2026 and waiting for the package approver (`mcp-demo.md`). The same journey passes on a local chain with real signed txs (`local-e2e-run.log`). |
-| P14 | Wallet UX: no false success, rejection and RPC errors handled | 🟡 partly verified | Browser E2E with a test stand-in for the Adena extension: a declined signature shows a message and keeps the form, success appears only after the RPC returns the committed tx, and an unreachable RPC shows a banner. **Not yet tried with the real Adena extension on Onyx.** |
+| P13 | Real Onyx transactions | ✅ pass | Both realms deployed to Onyx on Dec 13, 2026; on Dec 14 the full journey ran there with transactions signed in the Adena extension. Hashes and the reads after each one: `mcp-demo.md`. The same journey also passes on a local chain (`local-e2e-run.log`). |
+| P14 | Wallet UX: no false success, rejection and RPC errors handled | 🟡 mostly verified | With the real Adena extension on Onyx (Dec 14): success appears only after the RPC returns the committed tx (e.g. the offer and the revoke, confirmed in blocks 1858043 and 1858141), and a call the realm refuses (the guestbook after the revoke) stops at the wallet's simulation with the realm's error. The first real run found a bug the stand-in hid: Adena returns the tx hash as hex while the RPC looks hashes up as base64, so the confirmation timed out with "check the hash before retrying" (no false success); `rpc.ts` now converts it. A declined signature and an unreachable RPC are covered by the browser E2E with a stand-in only. |
 | M01 | MCP read-only confirms onyx-1 | ⏳ not run | the deployment used Adena; chain ID `onyx-1` confirmed over JSON-RPC `status` |
-| M02 | Local code matches on-chain path | ⏳ not verified | needs deployment |
-| M03 | Offer → accept → verify → revoke on-chain evidence | ⏳ not verified | needs deployment |
+| M02 | Local code matches on-chain path | ✅ pass (over JSON-RPC, not MCP) | Every file of both packages read back with `vm/qfile` on Dec 14 equals the repo; `gnomod.toml` differs only by the `[addpkg]` block the chain appends |
+| M03 | Offer → accept → verify → revoke on-chain evidence | ✅ pass | Onyx, Dec 14: offer → accept (`CheckCredential` valid, guestbook signed) → revoke (`CheckCredential` revoked, guestbook refuses); hashes in `mcp-demo.md` |
 | M04 | README explains MCP setup + CLI fallback | ✅ done | README, `deployment-onyx.md#gno-mcp` |
 
 ## Commands and outputs

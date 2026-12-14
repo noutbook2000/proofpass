@@ -35,7 +35,8 @@ builds drop it, sources and all):
 3. Deploy `proofpass`. Onyx parks it as inert until the approver (GPAS) typechecks and enables it;
    the page polls every 6 s. The storage deposit is taken at enable time, so keep the GNOT on the
    account until then. On Dec 13 about 500 packages were parked on Onyx and half of them had waited
-   more than 32 hours, so deploy early.
+   more than 32 hours, so deploy early. (ProofPass was enabled about 2.7 hours after submission, the
+   demo realm about 40 minutes after.)
 4. When it is live: `scripts/set-namespace.sh <admin g1 address>` (rewrites gnomod.toml, the demo
    import and `VITE_PP_NAMESPACE`), restart `npm run dev`, deploy `proofpass_demo`, wait again, then
    set the demo policy (trusted issuer and kind). Adena simulates each transaction to estimate its

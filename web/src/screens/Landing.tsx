@@ -731,9 +731,9 @@ const ENTRY: { text: string; done: boolean }[] = [
   { text: "Registry realm, with 15 tests", done: true },
   { text: "A demo realm that gates on a credential", done: true },
   { text: "This web app, run end to end on a local chain", done: true },
-  { text: "Deployment to the Onyx testnet", done: false },
+  { text: "Deployment to the Onyx testnet", done: true },
   { text: "Deployment to Gno.land mainnet", done: false },
-  { text: "Submission on DoraHacks", done: false },
+  { text: "Submission on DoraHacks", done: true },
 ];
 const HACKATHON_URL = "https://dorahacks.io/hackathon/gnome-tavern";
 
