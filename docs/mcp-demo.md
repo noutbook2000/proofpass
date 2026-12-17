@@ -1,6 +1,6 @@
 # Onyx deployment record
 
-**Status: both realms are live on Onyx since Dec 13, 2026, and the full journey ran there on Dec 14 with the Adena browser extension (every transaction below, each checked on chain). Mainnet is not deployed yet.** Fill this in only with real, confirmed results. Leave a row empty rather than guessing, and never paste simulated output as a broadcast.
+**Status: both realms are live on Onyx since Dec 13, 2026, and the full journey ran there on Dec 14 with the Adena browser extension (every transaction below, each checked on chain). On mainnet the registry is live since Dec 17, 2026 (table at the end).** Fill this in only with real, confirmed results. Leave a row empty rather than guessing, and never paste simulated output as a broadcast.
 
 | Item | Value |
 |---|---|
@@ -48,11 +48,11 @@ Same key as the Onyx admin. Fill in only with confirmed results.
 
 | Item | Value |
 |---|---|
-| Date (UTC) | |
-| ProofPass realm path | `gno.land/r/<g1…>/proofpass` |
-| Demo realm path | `gno.land/r/<g1…>/proofpass_demo` |
-| Deploy proofpass: tx hash / height | |
+| Date (UTC) | deploy proofpass 2026-12-17 04:39:40 (block 2340592) |
+| ProofPass realm path | `gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass` |
+| Demo realm path | `gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass_demo` |
+| Deploy proofpass: tx hash / height | `B6DC6A1E782CCAC5AB9ADF9D92C4BE7F3100B0E76109DDA43EF0F1FC315862BD` / 2340592 (gas used 50,760,466) |
 | Deploy demo: tx hash / height | |
-| Package status (live / inert) | |
+| Package status (live / inert) | proofpass: passed the automatic review at gpas.gno.land (04:39:46 UTC) and live since 05:39 UTC |
 | Storage deposit locked (`vm/qstorage`) | |
-| gnoweb | `https://gno.land/r/<g1…>/proofpass` |
+| gnoweb | https://gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass |

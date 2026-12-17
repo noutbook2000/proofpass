@@ -1,10 +1,51 @@
 # ProofPass
 
+[![CI](https://github.com/noutbook2000/proofpass/actions/workflows/ci.yml/badge.svg)](https://github.com/noutbook2000/proofpass/actions/workflows/ci.yml)
+
 A composable on-chain credential protocol for Gno.land. Communities issue non-transferable credentials, holders accept them into a public passport, and other realms gate actions on verified achievements.
 
-> **Status: MVP for the Gnome Tavern hackathon.** It has been tested on a local `gnodev` chain built from the exact code Onyx runs (`v1.8.0-rc.1`, commit `fc79041f4`). **Onyx:** both realms are live, the [registry](https://onyx.testnets.gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass) and the [demo guestbook](https://onyx.testnets.gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass_demo), and the full journey ran there on Dec 14, 2026 with the Adena extension: register an issuer, create a passport, offer, accept, sign the guestbook, revoke, and the guestbook refuses. Every transaction is in [docs/mcp-demo.md](docs/mcp-demo.md). **Mainnet:** not deployed yet. Gnome Tavern judges mainnet deployments, so the same code goes there from the same key; see [docs/deployment-onyx.md](docs/deployment-onyx.md).
+## For judges, in one minute
 
-**Try it without a wallet: https://proofpass-ten.vercel.app**. This is the sandbox build: the realm is
+| | |
+|---|---|
+| **Demo video** (78 s) | https://youtu.be/JV_gX0oUcVk |
+| **Live app** on Gno.land mainnet, every write signed in Adena | https://proofpass-ten.vercel.app |
+| **No wallet?** The same app simulated in your browser, with a guided tour | https://proofpass-ten.vercel.app/sandbox/ |
+| **Mainnet realms** | [`gno.land/r/g1s0…ga733/proofpass`](https://gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass) and [`…/proofpass_demo`](https://gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass_demo) |
+| **Onyx testnet**: the full journey, every transaction hash | [docs/mcp-demo.md](docs/mcp-demo.md) |
+| **Code to read first** | [`proofpass.gno`](contracts/proofpass/proofpass.gno) (writes), [`read.gno`](contracts/proofpass/read.gno) (`CheckCredential`), [`demo.gno`](demo-verifier/proofpass_demo/demo.gno) (a realm that uses it) |
+
+What makes it different:
+
+- **One call gates any realm.** `proofpass.HasValidCredential(addr, issuer, kind)` is all another realm needs. `proofpass_demo` is a separate realm that does exactly that for its guestbook.
+- **The holder decides.** An issuer can only offer. Nothing lands in a passport until its holder accepts it.
+- **Revocation works everywhere at once.** Validity is computed on every read (status, expiry, issuer suspension), so there is nothing to sync and no stale copy to clean up.
+- **Contracts can take part.** A realm calling ProofPass acts as itself, so a DAO realm can issue or hold credentials.
+- **No backend.** The web app reads over RPC and asks Adena to sign. Every rule is enforced in the realm, and gnoweb shows a native view through `Render`.
+
+```mermaid
+sequenceDiagram
+    participant I as Issuer
+    participant R as proofpass (registry)
+    participant H as Holder
+    participant D as Another realm (proofpass_demo)
+    I->>R: OfferAttestation(holder, "hackathon.builder")
+    H->>R: AcceptAttestation(id)
+    H->>D: SignGuestbook("gm")
+    D->>R: CheckCredential(holder, issuer, kind)
+    R-->>D: valid, so the entry is written
+    I->>R: RevokeAttestation(id)
+    H->>D: SignGuestbook again
+    D->>R: CheckCredential(holder, issuer, kind)
+    R-->>D: revoked, so it refuses
+```
+
+> **Status: MVP for the Gnome Tavern hackathon.** It has been tested on a local `gnodev` chain built from the exact code Onyx runs (`v1.8.0-rc.1`, commit `fc79041f4`). **Onyx:** both realms are live, the [registry](https://onyx.testnets.gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass) and the [demo guestbook](https://onyx.testnets.gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass_demo), and the full journey ran there on Dec 14, 2026 with the Adena extension: register an issuer, create a passport, offer, accept, sign the guestbook, revoke, and the guestbook refuses. Every transaction is in [docs/mcp-demo.md](docs/mcp-demo.md). **Mainnet:** the registry is live at [`gno.land/r/g1s0…ga733/proofpass`](https://gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass), deployed on Dec 17, 2026 from the same key and the same code (block 2340592, tx `B6DC6A1E…315862BD`); the demo guestbook and a short journey follow, recorded in [docs/mcp-demo.md](docs/mcp-demo.md). Deployment steps: [docs/deployment-onyx.md](docs/deployment-onyx.md).
+
+**Live app: https://proofpass-ten.vercel.app**, reading and writing the deployed realms on Gno.land mainnet
+(Onyx testnet is in the network picker); every write is signed in the Adena extension.
+
+**Try it without a wallet: https://proofpass-ten.vercel.app/sandbox/**. This is the sandbox build: the realm is
 simulated in your browser, so it needs no wallet or tokens and writes nothing on-chain. "Take the
 tour" walks the whole journey (create a passport, offer, stamp, verify, revoke, verify again), and
 "Act as" switches between the admin, the issuer and the holder.

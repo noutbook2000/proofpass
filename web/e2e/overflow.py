@@ -19,7 +19,8 @@ with sync_playwright() as pw:
     for w in (360,390,768,1360):
         p=b.new_page(viewport={"width":w,"height":800}); p.goto("http://127.0.0.1:4413/index.html#/"); p.wait_for_timeout(1500)
         p.mouse.wheel(400,0); p.wait_for_timeout(200)
-        print(w, p.evaluate("[document.documentElement.scrollWidth, window.scrollX]"))
+        sw, sx = p.evaluate("[document.documentElement.scrollWidth, window.scrollX]"); print(w, [sw, sx])
+        assert sw <= w and sx == 0, f"{w}px: the page scrolls sideways (scrollWidth {sw}, scrollX {sx})"
     # wide screens: the hero stops widening at --maxw, so a title sized by the window alone ran under
     # the specimen's "Kind" label from ~1550px up. Every line of the title and the lede must stay
     # clear of the four labels.
@@ -37,3 +38,4 @@ with sync_playwright() as pw:
         p=c.new_page(); p.goto("http://127.0.0.1:4413/index.html#/"); p.wait_for_timeout(1200)
         hits=p.evaluate(HERO); print(w, "hero", hits or "clear"); assert not hits, f"{w}: {hits}"
         c.close()
+print("OVERFLOW OK")

@@ -3,7 +3,7 @@ import { TxSheet } from "./components/TxSheet";
 import { Curtain, Magnetic, Preloader, Roll, SoundToggle, StampMoment, Words } from "./components/Motion";
 import { ScrollTrigger, lockScroll, runSwapHooks, scrollToTop, transitionTo } from "./lib/motion";
 import { shortAddr } from "./lib/format";
-import { NETWORKS, REALM, type NetworkId } from "./lib/config";
+import { LIVE_URL, NETWORKS, REALM, SANDBOX_URL, type NetworkId } from "./lib/config";
 import { IdentitySeal, Logo, Seal } from "./components/Seal";
 import { PageHead } from "./components/ui";
 import { Dropdown } from "./components/Dropdown";
@@ -407,6 +407,22 @@ function RolePicker() {
   );
 }
 
+/** On the public site: the live app points to the sandbox, for visitors without a wallet. */
+function LiveBanner() {
+  const { net } = useApp();
+  if (SANDBOX || !SANDBOX_URL) return null;
+  return (
+    <p className="banner sandbox live">
+      <span className="banner-tag">Live</span>
+      <span className="banner-long">Real data on {net.label}; every write is signed in your Adena wallet.</span>
+      <span className="banner-short">Real data on {net.label}.</span>{" "}
+      <a className="linkish" href={SANDBOX_URL}>
+        No wallet? Try the sandbox
+      </a>
+    </p>
+  );
+}
+
 function SandboxBanner() {
   const [armed, setArmed] = useState(false);
   if (!SANDBOX) return null;
@@ -418,6 +434,13 @@ function SandboxBanner() {
       <button className="linkish banner-tour" onClick={openTourInvite}>
         Take the tour
       </button>{" "}
+      {LIVE_URL && (
+        <>
+          <a className="linkish" href={LIVE_URL}>
+            Open the live app
+          </a>{" "}
+        </>
+      )}
       <button
         className="linkish"
         onClick={() => {
@@ -485,7 +508,7 @@ function Footer() {
       <FootMark />
       <div className="foot-base">
         <p className="foot-note">
-          ProofPass runs on Gno.land testnets only. It proves which address issued a credential; it doesn't verify identity or the truth of
+          ProofPass runs on Gno.land mainnet and the Onyx testnet. It proves which address issued a credential; it doesn't verify identity or the truth of
           the underlying event.
         </p>
         <p className="foot-made">Made for the Gnome Tavern hackathon</p>
@@ -617,6 +640,7 @@ export default function App() {
       </a>
       <TopBar route={route} />
       <SandboxBanner />
+      <LiveBanner />
       <HealthBanner />
       {connectError && route.name === "home" && (
         <p className="banner warn" role="alert">

@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "build:sandbox": "tsc -b && VITE_PP_SANDBOX=1 vite build --mode sandbox",
-    "build:site": "tsc -b && VITE_PP_SANDBOX=1 vite build --mode site"
+    "build:site": "tsc -b && VITE_PP_SANDBOX=1 vite build --mode site",
+    "build:hosted": "tsc -b && VITE_PP_HOSTED=1 VITE_PP_DEFAULT_NETWORK=mainnet VITE_PP_SANDBOX_URL=sandbox/ vite build --mode hosted && VITE_PP_SANDBOX=1 VITE_PP_LIVE_URL=../ vite build --mode site --outDir dist-hosted/sandbox --emptyOutDir"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

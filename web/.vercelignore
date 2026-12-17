@@ -3,6 +3,7 @@ node_modules
 dist
 dist-sandbox
 dist-site
+dist-hosted
 e2e
 tsconfig.tsbuildinfo
 .env.local

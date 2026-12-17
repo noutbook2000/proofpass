@@ -6,6 +6,7 @@ web/e2e/shots/
 .pp-keys/
 web/dist-sandbox/
 web/dist-site/
+web/dist-hosted/
 web/tsconfig.tsbuildinfo
 __pycache__/
 web/.vercel/

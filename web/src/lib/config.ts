@@ -49,11 +49,22 @@ const ALL: Record<NetworkId, Network> = {
   },
 };
 
-/** Networks offered in the picker: the sandbox build offers only the simulation. */
-export const NETWORKS: Partial<Record<NetworkId, Network>> = SANDBOX ? { sandbox: ALL.sandbox } : { onyx: ALL.onyx, mainnet: ALL.mainnet, local: ALL.local };
-export const networkById = (id: NetworkId): Network => NETWORKS[id] ?? ALL.onyx;
-
 const env = import.meta.env as Record<string, string | undefined>;
+
+/** The public site (`npm run build:hosted`): the live app at the root, the sandbox in sandbox/.
+ *  Each half links to the other; a local or single-file build has neither link. */
+export const HOSTED = env.VITE_PP_HOSTED === "1";
+export const SANDBOX_URL = (env.VITE_PP_SANDBOX_URL || "").trim();
+export const LIVE_URL = (env.VITE_PP_LIVE_URL || "").trim();
+
+/** Networks offered in the picker: the sandbox build offers only the simulation, and the public
+ *  site leaves out the local dev chain, which a visitor doesn't have. */
+export const NETWORKS: Partial<Record<NetworkId, Network>> = SANDBOX
+  ? { sandbox: ALL.sandbox }
+  : HOSTED
+    ? { mainnet: ALL.mainnet, onyx: ALL.onyx }
+    : { onyx: ALL.onyx, mainnet: ALL.mainnet, local: ALL.local };
+export const networkById = (id: NetworkId): Network => NETWORKS[id] ?? (HOSTED ? ALL.mainnet : ALL.onyx);
 
 export const NAMESPACE = (env.VITE_PP_NAMESPACE || "ppass").trim();
 export const REALM = `gno.land/r/${NAMESPACE}/proofpass`;
@@ -65,7 +76,7 @@ export function initialNetwork(): NetworkId {
   if (SANDBOX) return "sandbox";
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "onyx" || saved === "mainnet" || saved === "local") return saved;
+    if (saved && saved in NETWORKS && saved !== "sandbox") return saved as NetworkId;
   } catch {
     /* storage unavailable */
   }
