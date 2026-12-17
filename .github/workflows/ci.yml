@@ -47,7 +47,7 @@ jobs:
       - run: npm run typecheck
       - name: Build (real chain)
         run: npm run build
-      - name: Build (public site: live app + sandbox)
+      - name: Build (public site, live app + sandbox)
         run: VITE_PP_NAMESPACE=g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733 npm run build:hosted
       - name: Build (sandbox, one file)
         run: npm run build:sandbox
