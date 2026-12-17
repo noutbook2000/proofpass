@@ -64,6 +64,10 @@ second goes out by Dec 16, 13:00 UTC to builds live on testnet that pass screeni
 - After both are live: add to the top of the BUIDL's Details on DoraHacks
   `Mainnet deployment link: https://gno.land/r/<g1…>/proofpass` and
   `Mainnet realm or package path: gno.land/r/<g1…>/proofpass`.
+- Result (Dec 17, 2026): both realms deployed from the admin key and live, each enabled about an hour
+  after it passed the automatic review at gpas.gno.land. The deposits taken at enable were 8.4601 GNOT
+  for `proofpass` and 1.2985 GNOT for the demo, the same as on Onyx. The journey ran the same day.
+  Transactions: [mcp-demo.md](mcp-demo.md#mainnet-gnoland-1).
 
 ## 0. Confirm the network
 

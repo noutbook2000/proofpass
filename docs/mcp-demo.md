@@ -1,6 +1,6 @@
-# Onyx deployment record
+# Deployment record: Onyx and mainnet
 
-**Status: both realms are live on Onyx since Dec 13, 2026, and the full journey ran there on Dec 14 with the Adena browser extension (every transaction below, each checked on chain). On mainnet the registry is live since Dec 17, 2026 (table at the end).** Fill this in only with real, confirmed results. Leave a row empty rather than guessing, and never paste simulated output as a broadcast.
+**Status: both realms are live on Onyx since Dec 13, 2026, and the full journey ran there on Dec 14 with the Adena browser extension (every transaction below, each checked on chain). On mainnet both realms are live since Dec 17, 2026, and the journey ran there too (table at the end).** Fill this in only with real, confirmed results. Leave a row empty rather than guessing, and never paste simulated output as a broadcast.
 
 | Item | Value |
 |---|---|
@@ -44,15 +44,32 @@
 
 ## Mainnet (`gnoland-1`)
 
-Same key as the Onyx admin. Fill in only with confirmed results.
+Same key and the same contract files as on Onyx (`git diff` of `contracts/` and `demo-verifier/` against the Onyx deploy is empty). Deployed and run on Dec 17, 2026 with the Adena extension; every row below was checked on chain (`vm/qpkgmeta_json`, `vm/qeval`, `block_results`). On mainnet the credential stays **valid**: the revoke path is the one recorded on Onyx above.
 
 | Item | Value |
 |---|---|
-| Date (UTC) | deploy proofpass 2026-12-17 04:39:40 (block 2340592) |
+| Date (UTC) | deploy 2026-12-17 04:39:40 (block 2340592); journey 14:52–14:59 (blocks 2349979–2350081) |
 | ProofPass realm path | `gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass` |
 | Demo realm path | `gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass_demo` |
-| Deploy proofpass: tx hash / height | `B6DC6A1E782CCAC5AB9ADF9D92C4BE7F3100B0E76109DDA43EF0F1FC315862BD` / 2340592 (gas used 50,760,466) |
-| Deploy demo: tx hash / height | |
-| Package status (live / inert) | proofpass: passed the automatic review at gpas.gno.land (04:39:46 UTC) and live since 05:39 UTC |
-| Storage deposit locked (`vm/qstorage`) | |
+| Package status (live / inert) | both live. Each passed the automatic review at gpas.gno.land and was enabled by the package approver an hour later: proofpass in block 2341513 (05:39 UTC, tx `0E6B28B66AB78557BD2E11968D6C1947A041416E3C8442E468AE226AFBE4CA85`), proofpass_demo in block 2342444 (06:40 UTC, tx `510B51443F4DECD3C4DDDCEBEAE523F697F34D1DB5865A01043305217D985286`) |
+| Storage deposit charged at enable | proofpass 8.4601 GNOT (admin 66.372801 → 57.912701), proofpass_demo 1.2985 GNOT (57.903167 → 56.604667); the same as on Onyx |
 | gnoweb | https://gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass |
+
+| Step | Signer | Function | Tx hash | Height | Read result after |
+|---|---|---|---|---|---|
+| Deploy proofpass | admin | addpkg | `B6DC6A1E782CCAC5AB9ADF9D92C4BE7F3100B0E76109DDA43EF0F1FC315862BD` | 2340592 | gas used 50,760,466; live at 05:39 UTC |
+| Fund the holder | admin | bank send (20 GNOT) | `CECDAE36519A017FF51B76906173504279F9F9275E8A5EA2ED3F3D60BB868B4E` | 2340759 | holder balance 20 GNOT |
+| Deploy demo | admin | addpkg | `906BCE1F472F92A1A95F2BEC51D3C60DF75D62CF2720AE32E96464176DBFEB3D` | 2341520 | gas used 8,666,792; live at 06:40 UTC |
+| Set demo policy | admin | SetPolicy | `1D44B110A7C772B76A365337E86E31149A2552149175F8E8BD5DA3437DE2C99E` | 2349979 | `PolicyJSON` → issuer = admin, kind `hackathon.builder`, 0 entries |
+| Register issuer | admin | RegisterIssuer | `E644F12B7D8DF1AD15ADAC4A7E8BBC9DC6777B00AE984921D8D632FACC380DE2` | 2350002 | `GetIssuerJSON` → "ProofPass Demo Issuer", active, issued 0 |
+| Create profile | holder | CreateProfile | `B0E58C8DFB64BAFDD1E880B837D42E0006A6B538E1135B7A1A826BE29FA3EBAA` | 2350018 | `GetProfileJSON` → "Demo Holder" |
+| Offer | issuer | OfferAttestation | `98666F7D36B07222CD5D82CA3315EC272D5B422D60A377F35FCF71EF94890D2E` | 2350037 | `GetAttestationJSON(1)` → Pending, valid: false, reason `pending` |
+| Accept | holder | AcceptAttestation | `D92F46A8F62967C04DDC65AE759C083EF3A08855B6176727D3327829CC518AFA` | 2350059 | `GetAttestationJSON(1)` → Active, valid |
+| Demo action | holder | SignGuestbook | `C02DF6423B2D70F65597C49189AF1E6E0DCA0146B6BEB1F2DF833184A660005C` | 2350081 | `PolicyJSON` → 1 entry; the guestbook lists "gm from Gno.land mainnet", record #1 |
+
+After the journey the registry page on gnoweb reads Profiles 1, Issuers 1, Records 1, Accepted 1, Revoked 0.
+
+- Registry: https://gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass
+- The holder's passport: https://gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass:u/g1nfgmhfnq9whf7c30vkuswjhqtqnsvmgzgcm4es
+- The guestbook: https://gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass_demo
+- The same record in the live app: https://proofpass-ten.vercel.app/#/a/1
