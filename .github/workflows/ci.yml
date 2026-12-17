@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  realms:
+    name: Realms (gno lint + test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch gno v1.8.0-rc.1, the version Onyx runs
+        run: git clone --depth 1 --branch v1.8.0-rc.1 https://github.com/gnolang/gno "$RUNNER_TEMP/gno"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ runner.temp }}/gno/go.mod
+          cache-dependency-path: ${{ runner.temp }}/gno/go.sum
+      - name: Build gno (the CLI only)
+        run: make -C "$RUNNER_TEMP/gno/gnovm" install
+      - name: Lint and test both realms
+        run: |
+          for d in contracts/proofpass demo-verifier/proofpass_demo; do
+            echo "== $d"
+            (cd "$d" && gno lint . && gno test -v .)
+          done
+
+  web:
+    name: Web app (typecheck + builds)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Build (real chain)
+        run: npm run build
+      - name: Build (public site)
+        run: npm run build:site
+      - name: Build (sandbox, one file)
+        run: npm run build:sandbox
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-sandbox
+          path: web/dist-sandbox
+          retention-days: 3
+
+  browser:
+    name: Browser checks (sandbox build)
+    needs: web
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-sandbox
+          path: web/dist-sandbox
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright with Chromium
+        run: |
+          pip install "playwright==1.63.*"
+          python -m playwright install --with-deps chromium
+      - name: Click through the sandbox (passport, offers, filters; never calls a real wallet)
+        run: python e2e/sandbox_flow.py
+      - name: Walk the demo tour at four screen sizes
+        run: python e2e/tour_flow.py
+      - name: No sideways scrolling, hero text clear of the labels
+        run: python e2e/overflow.py
