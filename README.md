@@ -8,11 +8,12 @@ A composable on-chain credential protocol for Gno.land. Communities issue non-tr
 
 | | |
 |---|---|
-| **Demo video** (78 s) | https://youtu.be/JV_gX0oUcVk |
+| **Demo video** (82 s): the whole journey on mainnet, every transaction shown | https://youtu.be/lUBY5dBecTQ |
+| **Sandbox walkthrough** (78 s) | https://youtu.be/JV_gX0oUcVk |
 | **Live app** on Gno.land mainnet, every write signed in Adena | https://proofpass-ten.vercel.app |
 | **No wallet?** The same app simulated in your browser, with a guided tour | https://proofpass-ten.vercel.app/sandbox/ |
 | **Mainnet realms** | [`gno.land/r/g1s0…ga733/proofpass`](https://gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass) and [`…/proofpass_demo`](https://gno.land/r/g1s0dcam0gtd9mm9dkwnrrdrn7lz72wj6g7ga733/proofpass_demo) |
-| **Onyx testnet**: the full journey, every transaction hash | [docs/mcp-demo.md](docs/mcp-demo.md) |
+| **Every transaction hash**: the journey on mainnet and on the Onyx testnet | [docs/mcp-demo.md](docs/mcp-demo.md#mainnet-gnoland-1) |
 | **Code to read first** | [`proofpass.gno`](contracts/proofpass/proofpass.gno) (writes), [`read.gno`](contracts/proofpass/read.gno) (`CheckCredential`), [`demo.gno`](demo-verifier/proofpass_demo/demo.gno) (a realm that uses it) |
 
 What makes it different:
